@@ -30,10 +30,27 @@ def extract_videos_for_event(event_file_path)
   videos_file = File.join(File.dirname(event_file_path), "videos.yml")
   puts "  #{playlist_videos.length} videos extracted"
 
-  videos = playlist_videos.map { |item| item.to_h.stringify_keys }
+  date = single_day_event_date(event)
+  videos = playlist_videos.map do |item|
+    video = {"id" => "TODO"}.merge(item.to_h.stringify_keys)
+    video["date"] = date if date
+    video
+  end
   Yerba::Document.from(videos, path: videos_file).save!
 
+  # Replaces the placeholder ids with the ids the linter expects, including for talks that would share an id
+  Static::Validators::TalkId.new(file_path: videos_file).fix
+
   puts "  Written to: #{videos_file}"
+end
+
+# Multi-day events return nil, since we can't tell which day a talk was given
+def single_day_event_date(event)
+  return unless event.start_date == event.end_date
+  return if event.date_precision.in?(%w[month year])
+
+  # create_events.rb writes placeholder dates like "2024-xx-xx"
+  event.start_date if event.start_date.to_s.match?(/\A\d{4}-\d{2}-\d{2}\z/)
 end
 
 def extract_videos_for_series(series_slug)

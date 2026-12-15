@@ -46,7 +46,8 @@ This matters because `extract_videos.rb`:
 - uses the playlist ID stored in `event.yml`
 - honors `metadata_parser` from `event.yml`
 - sorts by `published_at`, so you may still need to reorder the final file for schedule order
-- does **not** finish the job by itself because `date` and sometimes `speakers` still need manual completion
+- generates an `id` for each video, and sets `date` to the event date for single-day events
+- does **not** finish the job by itself because `date` (for multi-day events) and sometimes `speakers` still need manual completion
 
 ## Tools to Prefer
 

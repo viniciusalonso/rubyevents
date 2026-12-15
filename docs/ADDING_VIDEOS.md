@@ -74,6 +74,10 @@ bin/rails runner scripts/extract_videos.rb my-conference
 bin/rails runner scripts/extract_videos.rb my-conference my-conference-2024
 ```
 
+The script generates an `id` for each video. For single-day events it also sets each video's `date` to the event date, so fill in `start_date` and `end_date` in `event.yml` first. For multi-day events, you need to set each `date` yourself.
+
+If you correct a video's title or speakers afterwards, run `bin/rails validate:fix` to update its `id`.
+
 ### Step 4 - Review and Edit
 
 Review the generated files and make any necessary edits:
